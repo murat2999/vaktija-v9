@@ -12,8 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: gradle assembleDebug
+      - run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z" -d unzipped; done
+          dir=$(dirname "$(find . -name settings.gradle | head -1)")
+          gradle -p "$dir" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Vakti-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app/build/outputs/apk/debug/app-debug.apk'
